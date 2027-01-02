@@ -1,0 +1,67 @@
+/* All colour lives here as HSLA. The 3D scene reads the --gl-* tokens too. */
+:root {
+  --font-display: "Newsreader", Georgia, serif;
+  --font-body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --paper: hsla(40, 52%, 92%, 1);
+  --ink: hsla(236, 32%, 15%, 1);
+  --ink-soft: hsla(236, 20%, 30%, 1);
+  --cream: hsla(38, 70%, 95%, 1);
+  --rust: hsla(14, 58%, 42%, 1);
+  --focus: hsla(33, 88%, 45%, .9);
+  --gl-paper: hsla(40, 52%, 92%, 1);
+  --gl-paper-fibre: hsla(32, 34%, 78%, 1);
+  --gl-ink: hsla(236, 36%, 13%, 1);
+  --gl-ground: hsla(252, 24%, 33%, 1);
+  --gl-sky-low: hsla(20, 80%, 72%, 1);
+  --gl-sky-top: hsla(244, 42%, 18%, 1);
+  --gl-sun: hsla(20, 96%, 82%, 1);
+  --gl-lamp: hsla(38, 100%, 68%, 1);
+
+  /* the green city, morning */
+  --ct-sky-top: hsla(206, 66%, 56%, 1);
+  --ct-sky-low: hsla(40, 52%, 84%, 1);
+  --ct-haze: hsla(176, 20%, 74%, 1);
+  --ct-haze-sun: hsla(42, 74%, 82%, 1);
+  --ct-sun: hsla(38, 100%, 80%, 1);
+  --ct-shade: hsla(208, 20%, 66%, 1);
+  --ct-leaf-sun: hsla(78, 50%, 42%, 1);
+  --ct-leaf: hsla(118, 36%, 29%, 1);
+  --ct-leaf-deep: hsla(158, 46%, 13%, 1);
+  --ct-blossom: hsla(342, 66%, 82%, 1);
+  --ct-petal: hsla(28, 92%, 90%, 1);
+  --ct-bark: hsla(24, 26%, 28%, 1);
+  --ct-plaster-a: hsla(40, 48%, 89%, 1);
+  --ct-plaster-b: hsla(28, 46%, 82%, 1);
+  --ct-plaster-c: hsla(16, 44%, 74%, 1);
+  --ct-plaster-d: hsla(50, 30%, 86%, 1);
+  --ct-roof: hsla(15, 54%, 52%, 1);
+  --ct-stone: hsla(36, 24%, 72%, 1);
+  --ct-path: hsla(38, 42%, 82%, 1);
+  --ct-glass: hsla(190, 38%, 32%, 1);
+  --ct-lamp: hsla(36, 100%, 66%, 1);
+  --ct-water: hsla(178, 46%, 27%, 1);
+  /* her projects as places in the city */
+  --pl-hedge: hsla(132, 40%, 24%, 1);
+  --pl-hedge-top: hsla(98, 44%, 40%, 1);
+  --pl-path: hsla(40, 60%, 86%, 1);
+  --pl-bark: hsla(24, 26%, 28%, 1);
+  --pl-white: hsla(40, 60%, 97%, 1);
+  --pl-pink: hsla(350, 66%, 74%, 1);
+  --pl-dark: hsla(243, 36%, 14%, 1);
+  --pl-stone: hsla(36, 24%, 74%, 1);
+  --pl-cream: hsla(40, 56%, 92%, 1);
+  --pl-stem: hsla(20, 52%, 74%, 1);
+  --pl-sulcus: hsla(348, 48%, 46%, 1);
+  --pl-cortex: hsla(8, 74%, 82%, 1);
+  --pl-night: hsla(243, 42%, 17%, 1);
+  --pl-w1: hsla(34, 92%, 66%, 1);
+  --pl-w2: hsla(190, 70%, 68%, 1);
+  --pl-w3: hsla(348, 84%, 74%, 1);
+  --pl-w4: hsla(96, 56%, 68%, 1);
+  --pl-day: hsla(42, 86%, 84%, 1);
+  --pl-sun: hsla(36, 96%, 60%, 1);
+  --pl-rust: hsla(12, 64%, 46%, 1);
+  --pl-cell-a: hsla(326, 46%, 46%, 1);
+  --pl-cell-b: hsla(280, 40%, 56%, 1);
+  --pl-nucleus: hsla(300, 50%, 24%, 1);
+}

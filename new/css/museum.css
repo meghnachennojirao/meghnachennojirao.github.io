@@ -1,0 +1,61 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; } html:has(#menu[open]) { overflow: hidden; }
+body { margin: 0; color: var(--ink); font-family: var(--font-body); -webkit-tap-highlight-color: transparent; --tone: var(--ink); --tone-soft: var(--ink-soft); }
+a, a:hover { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 8px; }
+svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+h1, h2 { font-family: var(--font-display); font-weight: 500; letter-spacing: -.022em; line-height: 1; margin: 0 0 .34em; font-size: clamp(2.1rem, 3.9vw, 4.2rem); text-wrap: balance; }
+
+/* the journey is a tall page with one pinned picture. The picture is as tall as the largest window, so the
+   browser's own bar can come and go without moving it ; words stay inside the smallest window */
+#journey { height: 620vh; height: 620svh; position: relative; }
+#pin { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: var(--paper); }
+#frame { position: absolute; inset: 0 0 auto; height: 100vh; height: 100svh; pointer-events: none; }
+#stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+#stage.tap { cursor: pointer; }
+#still { position: absolute; inset: 0; background: var(--paper) center / cover no-repeat; }
+
+/* her projects: the title and the names that hang over the places. Every one is a slip of the page's own paper, so it can be read over anything */
+#places { position: absolute; inset: 0; pointer-events: none; opacity: 0; } #places ul { list-style: none; margin: 0; padding: 0; }
+#places h2 { position: absolute; left: max(clamp(1rem, 2.6vw, 3.2rem), env(safe-area-inset-left)); top: calc(env(safe-area-inset-top) + .7rem); margin: 0; padding: .5em .7em; line-height: 1.1; border-radius: 16px; background: var(--paper); font-size: clamp(1.45rem, 2.1vw, 2.1rem); }
+.place { position: absolute; left: 0; top: 0; color: var(--ink); will-change: transform; } .live .place { pointer-events: auto; } .place.away { opacity: 0; pointer-events: none; } .place { transition: opacity .25s; } .place.aside { opacity: 0; }
+.place b { position: relative; display: flex; align-items: center; min-height: 44px; white-space: nowrap; padding: .3rem .95rem; border-radius: 14px; background: var(--paper); font-weight: 700; font-size: 1.02rem; line-height: 1.2; transition: color .25s; }
+.place::after { content: ""; position: absolute; left: var(--root, 50%); top: 100%; width: 2px; margin-left: -1px; height: var(--stem, 12px); background: var(--paper); }
+.place span { position: absolute; left: 0; bottom: calc(100% - 14px); width: max(100%, 15rem); padding: .8rem .95rem 1.3rem; border-radius: 14px 14px 14px 0; background: var(--paper); font-size: .95rem; line-height: 1.4; opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s .25s; }
+.live .place:is(:hover, :focus-visible, .over) { z-index: 2; } .live .place:is(:hover, :focus-visible, .over) b { color: var(--rust); } .live .place:is(:hover, :focus-visible, .over) span { opacity: 1; visibility: visible; transition-delay: 0s; } .place:focus-visible { outline: 0; } .place:focus-visible b { outline: 3px solid var(--focus); outline-offset: 2px; }
+#bar { position: fixed; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; height: calc(3.75rem + env(safe-area-inset-top)); padding: env(safe-area-inset-top) max(clamp(.55rem, 2.6vw, 3.2rem), env(safe-area-inset-right)) 0 max(clamp(1.35rem, 3.4vw, 4rem), env(safe-area-inset-left)); pointer-events: none; }
+#bar > * { pointer-events: auto; } body[data-tone="cream"] #bar { --tone: var(--cream); }
+/* over the cards: the bar steps away while people scroll down, comes back when they scroll up, and has a soft lower edge */
+#bar { transition: transform .45s cubic-bezier(.2, .8, .2, 1); } body[data-bar="solid"] #bar { background: var(--paper); } body[data-bar="solid"] #bar::after { content: ""; position: absolute; inset: 100% 0 auto; height: 1.5rem; background: linear-gradient(var(--paper), hsla(40, 52%, 92%, 0)); pointer-events: none; }
+body[data-bar="solid"][data-down="yes"] #bar:not(:focus-within) { transform: translateY(calc(-100% - 1.5rem)); }
+#name { font-family: var(--font-display); font-weight: 500; font-size: 1.3rem; letter-spacing: -.015em; color: var(--tone); display: inline-flex; align-items: center; min-height: 44px; opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s .25s; }
+body[data-name="on"] #name { opacity: 1; visibility: visible; transition-delay: 0s; }
+.icon { width: 48px; height: 48px; display: grid; place-items: center; color: var(--tone); transition: transform .4s cubic-bezier(.2, .8, .2, 1); } #open { border-radius: 50%; } body[data-paint="city"] #open { background: var(--paper); } .icon svg { width: 27px; height: 27px; }
+@media (hover: hover) { .icon:hover { transform: scale(1.12); } } .icon:active { transform: scale(.94); }
+
+.words { position: absolute; left: max(clamp(1.35rem, 3.4vw, 4rem), env(safe-area-inset-left)); bottom: clamp(1.4rem, 5vh, 3.4rem); width: min(25rem, 29vw);  color: var(--tone); opacity: 0; visibility: hidden; }
+.words h1 { font-size: clamp(min(2.1rem, 11.5vw), 3.4vw, 3.5rem); white-space: nowrap; }
+#hint { display: flex; align-items: center; gap: .5rem; margin: 1.1rem 0 0; font-weight: 700; font-size: 1rem; opacity: 0; transition: opacity .6s; } #hint.on { opacity: 1; }
+#hint svg { width: 20px; height: 20px; stroke-width: 2; animation: nod 2.4s ease-in-out infinite; } @keyframes nod { 50% { transform: translateY(4px); } }
+.plain { padding: 1.5rem; }
+
+@media (orientation: portrait) {
+  .words { left: 1.35rem; right: 1.35rem; width: auto; max-width: 38rem; }
+  .words.intro { top: max(4.1rem, calc(env(safe-area-inset-top) + 3.6rem)); bottom: auto; } .place b { padding: .3rem .75rem; font-size: .95rem; } .place[data-k="cell"] b { width: 8.1rem; white-space: normal; }
+  .words h1 { font-size: clamp(min(2.2rem, 11.5vw), 10.6vw, 5rem); }
+  #hint { margin-top: .6rem; }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  #bar { height: 3.1rem; } .words { bottom: .9rem; width: min(17.5rem, 35vw); } .words h1 { font-size: clamp(1.6rem, 3.6vw, 2.1rem); } #hint { margin-top: .4rem; font-size: .94rem; } #places h2 { font-size: 1.15rem; top: .5rem; border-radius: 12px; } .place b, .place[data-k="cell"] b { width: auto; white-space: nowrap; font-size: .92rem; min-height: 36px; padding: .2rem .7rem; } .place span { display: none; }
+}
+@media (orientation: landscape) and (max-height: 290px) { /* a phone on its side with the browser's bars showing */
+  .words { bottom: .5rem; } .words.intro { bottom: auto; top: .7rem; } #hint { display: none; }
+}
+body.is-still #journey { height: 300vh; height: 300svh; } /* no WebGL: words on paper beside the picture, never on top of it */
+body.is-still #still { inset: 4.2rem 0 auto 40%; height: calc(100svh - 6rem); border-radius: 24px 0 0 24px; }
+body.is-still #places { inset: 4.4rem auto auto max(1rem, 3.4vw); width: 33vw; } body.is-still #places:not(.live) { visibility: hidden; } body.is-still #places :is(h2, .place, .place b) { position: static; padding-left: 0; background: none; transform: none !important; max-width: none; } body.is-still .place::after, body.is-still .place span { display: none; }
+@media (orientation: portrait) { body.is-still #still { inset: 56svh 0 auto; height: 44svh; border-radius: 0; } body.is-still #places { width: auto; right: 1rem; } }
+@media (orientation: landscape) and (max-height: 330px) { body.is-still #places { top: .6rem; width: 36vw; } body.is-still #places ul { columns: 2; } body.is-still #places li { break-inside: avoid; } body.is-still .place b, body.is-still .place[data-k="cell"] b { white-space: normal; } }
+@media (orientation: portrait) and (max-height: 700px) { body.is-still #still { inset: 64svh 0 auto; height: 36svh; } }
+@media (prefers-reduced-motion: reduce) { #journey { height: 300vh; height: 300svh; } *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; } }
